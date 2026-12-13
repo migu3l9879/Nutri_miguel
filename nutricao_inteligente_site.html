@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aprenda sobre alimentos, nutrientes e hábitos saudáveis com o Nutrição Inteligente.">
+<meta name="theme-color" content="#174c3b"><title>Nutrição Inteligente</title>
+<style>
+:root{--g:#174c3b;--g2:#39745b;--sage:#e1ece1;--cream:#f8f7f1;--ink:#24372e;--muted:#68766e;--line:#e4eae3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}header{position:sticky;top:0;background:#f8f7f1ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;color:var(--g);font-size:1.15rem;text-decoration:none;letter-spacing:-.04em}
+.mark{display:inline-grid;place-items:center;background:var(--g);color:white;border-radius:12px;width:37px;height:37px;margin-right:8px}
+nav{display:flex;gap:25px}nav a{color:#52645a;text-decoration:none;font-weight:650;font-size:.92rem}nav a:hover{color:var(--g2)}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--g);color:white;text-decoration:none;font-weight:750;border:1px solid var(--g);transition:.2s}.btn:hover{background:var(--g2);transform:translateY(-2px)}.outline{background:transparent;color:var(--g)}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px;color:var(--g);font-size:1.1rem}
+.hero{padding:80px 0 72px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.tag,.kicker{color:var(--g2);font-size:.78rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.tag{display:inline-block;background:var(--sage);padding:7px 13px;border-radius:30px}
+h1{font-size:clamp(2.7rem,5vw,4.7rem);line-height:1.04;letter-spacing:-.065em;color:var(--g);margin:20px 0}
+p{color:var(--muted)}.hero p{font-size:1.12rem;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.art{height:420px;display:grid;place-items:center;position:relative}.orb{position:absolute;width:90%;aspect-ratio:1;border-radius:48%;background:#e2ecdf;transform:rotate(-9deg)}
+.plate{position:relative;width:300px;height:300px;border:13px solid #f2f0e7;border-radius:50%;background:white;box-shadow:0 20px 55px #174c3b20;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:9px;transform:rotate(-8deg)}
+.food{border-radius:100% 18% 18% 18%}.f1{background:#78a66f}.f2{background:#e6bd67;border-radius:18% 100% 18% 18%}.f3{background:#d98258;border-radius:18% 18% 18% 100%}.f4{background:#e8d7a4;border-radius:18% 18% 100% 18%}
+.float{position:absolute;background:white;padding:12px 16px;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #174c3b15;font-weight:750}.float small{display:block;color:var(--muted);font-weight:500}.top{top:45px;left:0}.bottom{right:0;bottom:35px}
+section{padding:75px 0}.head{max-width:670px;margin-bottom:32px}h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.12;letter-spacing:-.05em;color:var(--g);margin:9px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:21px;padding:24px}.ico{width:48px;height:48px;display:grid;place-items:center;background:var(--sage);border-radius:15px;font-size:24px;margin-bottom:14px}.card h3,.tip h3{color:var(--g);margin:0 0 7px}.card p{margin:0;font-size:.94rem}
+.about{background:#edf2e9}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.visual{min-height:320px;background:var(--g);border-radius:27px;color:white;padding:32px;display:flex;flex-direction:column;justify-content:space-between;font-size:4rem}.visual strong{font-size:1.5rem;line-height:1.25;max-width:270px}
+.checks{list-style:none;padding:0;display:grid;gap:10px}.checks li:before{content:"✓";color:var(--g);background:var(--sage);border-radius:50%;padding:2px 7px;margin-right:9px;font-weight:900}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tip{display:flex;gap:15px;background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.tip span{font-size:25px}.tip h3{font-size:1rem}.tip p{margin:0;font-size:.92rem}
+.ebook{background:var(--g);border-radius:28px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:25px}.ebook h2{color:white}.ebook p{color:#d7e5d9;max-width:650px;margin:0}.ebook .kicker{color:#b9d8bf}.ebook .btn{background:white;color:var(--g);border-color:white;white-space:nowrap}
+footer{padding:32px 0;color:var(--muted);font-size:.88rem}.foot{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.disclaimer{font-size:.8rem;max-width:780px}
+@media(max-width:800px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:55px 0}.art{height:330px}nav{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:var(--cream);flex-direction:column}nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}.cards{grid-template-columns:1fr 1fr}.ebook{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}section{padding:55px 0}.cards,.tips{grid-template-columns:1fr}.plate{width:230px;height:230px}.art{height:300px}.top{top:12px}.bottom{bottom:10px}.ebook{padding:27px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><span class="mark">✳</span>Nutrição Inteligente</a>
+<nav id="nav"><a href="#conteudos">Conteúdos</a><a href="#sobre">Sobre</a><a href="#dicas">Dicas práticas</a><a href="#ebook">E-book</a></nav>
+<a class="btn" href="#conteudos">Explorar conteúdos</a><button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-grid"><div><span class="tag">Conhecimento que faz bem</span>
+<h1>Alimentação saudável começa com <em>informação.</em></h1>
+<p>Aprenda a entender os alimentos, conhecer os nutrientes e construir hábitos equilibrados — um passo de cada vez, sem complicação.</p>
+<div class="actions"><a class="btn" href="#conteudos">Começar a aprender ↗</a><a class="btn outline" href="#sobre">Conheça o projeto</a></div>
+<p>🌱 Informação clara, prática e sem dietas milagrosas.</p></div>
+<div class="art" aria-label="Ilustração de prato com alimentos"><div class="orb"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="float top">🥕 Variedade<small>Mais cores no prato</small></div><div class="float bottom">💧 Hidratação<small>Água ao longo do dia</small></div></div></div></section>
+<section id="conteudos"><div class="wrap"><div class="head"><span class="kicker">Aprenda no seu ritmo</span><h2>Nutrição explicada de um jeito simples.</h2><p>Conheça temas essenciais para fazer escolhas alimentares com mais consciência e autonomia.</p></div>
+<div class="cards">
+<article class="card"><div class="ico">🍎</div><h3>Grupos alimentares</h3><p>Entenda como frutas, verduras, cereais e leguminosas fazem parte de uma alimentação variada.</p></article>
+<article class="card"><div class="ico">⚡</div><h3>Macronutrientes</h3><p>Descubra o papel dos carboidratos, proteínas e gorduras no funcionamento do organismo.</p></article>
+<article class="card"><div class="ico">🌈</div><h3>Vitaminas e minerais</h3><p>Saiba por que esses nutrientes são importantes e onde aparecem nos alimentos.</p></article>
+<article class="card"><div class="ico">💧</div><h3>Hidratação</h3><p>Aprenda sobre a importância da água e de manter uma boa hidratação.</p></article>
+<article class="card"><div class="ico">🥣</div><h3>Refeições variadas</h3><p>Ideias para combinar alimentos e montar refeições saborosas e satisfatórias.</p></article>
+<article class="card"><div class="ico">🔎</div><h3>Leitura de rótulos</h3><p>Veja como observar ingredientes e informações nutricionais dos produtos.</p></article>
+</div></div></section>
+<section class="about" id="sobre"><div class="wrap about-grid"><div class="visual"><span>🌿</span><strong>Pequenas escolhas conscientes podem construir bons hábitos.</strong><span style="align-self:flex-end">🍊</span></div>
+<div><span class="kicker">Sobre o projeto</span><h2>Mais conhecimento. Menos confusão.</h2><p>O Nutrição Inteligente é um espaço educativo para quem quer aprender sobre alimentação de forma acessível. A proposta é explicar conceitos importantes com linguagem simples, exemplos do cotidiano e respeito às necessidades de cada pessoa.</p>
+<ul class="checks"><li>Conteúdo educativo e fácil de entender</li><li>Valorização da variedade e do equilíbrio</li><li>Sem promessas milagrosas ou regras extremas</li></ul></div></div></section>
+<section id="dicas"><div class="wrap"><div class="head"><span class="kicker">Para colocar em prática</span><h2>Ideias simples para o dia a dia.</h2><p>Hábitos saudáveis são construídos aos poucos. Não precisa fazer tudo de uma vez.</p></div>
+<div class="tips"><article class="tip"><span>🥗</span><div><h3>Busque variedade</h3><p>Experimente incluir diferentes cores, sabores e grupos de alimentos nas refeições.</p></div></article>
+<article class="tip"><span>🚰</span><div><h3>Lembre da água</h3><p>Deixe água acessível e faça pausas para se hidratar ao longo do dia.</p></div></article>
+<article class="tip"><span>🍽️</span><div><h3>Respeite sua fome</h3><p>Observe os sinais do corpo e procure fazer refeições tranquilas, sem culpa.</p></div></article>
+<article class="tip"><span>📚</span><div><h3>Leia os rótulos</h3><p>Observe a lista de ingredientes e as informações nutricionais com atenção.</p></div></article></div></div></section>
+<section id="ebook"><div class="wrap ebook"><div><span class="kicker">Material educativo</span><h2>Conheça o e-book Nutrição Inteligente.</h2><p>Um guia ilustrado para aprender sobre nutrientes, hidratação, grupos alimentares, rótulos e hábitos saudáveis.</p></div><a class="btn" href="mailto:contato@seudominio.com?subject=Quero%20saber%20sobre%20o%20e-book">Tenho interesse ↗</a></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><a class="brand" href="#inicio"><span class="mark">✳</span>Nutrição Inteligente</a><span>© <span id="year"></span> Nutrição Inteligente. Conteúdo educativo.</span></div><p class="disclaimer">Este site tem finalidade educativa e não substitui orientação individual de nutricionista ou de outro profissional de saúde. As necessidades alimentares variam de pessoa para pessoa.</p></div></footer>
+<script>
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{let opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.textContent=opened?'✕':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
